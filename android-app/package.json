@@ -1,0 +1,20 @@
+{
+  "name": "mahiruuu-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for the Mahiruuu music player",
+  "scripts": {
+    "copy:web": "node scripts/copy-web-assets.mjs",
+    "android:add": "npm run copy:web && cap add android",
+    "android:sync": "npm run copy:web && cap sync android",
+    "android:open": "npm run android:sync && cap open android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
